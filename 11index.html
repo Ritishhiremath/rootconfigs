@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rootconfigs | Minecraft Plugin Central</title>
+    <style>
+        :root {
+            --mc-green: #55FF55;
+            --mc-dark-green: #2ecc71;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --accent: #aa00aa; /* Purple accent for 'root' feel */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: #000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--mc-dark-green);
+        }
+
+        .logo-btn {
+            background: var(--mc-dark-green);
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* --- Layout --- */
+        .container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            flex-grow: 1;
+        }
+
+        /* --- Admin Panel --- */
+        #admin-panel {
+            background: #181818;
+            padding: 2rem;
+            border-right: 1px solid #333;
+        }
+
+        .admin-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--mc-dark-green);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background: var(--mc-dark-green);
+            color: #000;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- Content Area --- */
+        main {
+            padding: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s;
+            border-bottom: 4px solid var(--mc-dark-green);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge {
+            background: var(--accent);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="logo-btn" onclick="location.reload()">rootconfigs</button>
+        <div>
+            <span>Status: <b style="color: var(--mc-green)">Online</b></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside id="admin-panel">
+            <h2>Admin Panel</h2>
+            <div class="admin-card">
+                <label>Add New Category</label>
+                <input type="text" id="cat-name" placeholder="Category Name (e.g. Economy)">
+                <textarea id="cat-desc" placeholder="Section description..."></textarea>
+                <select id="cat-type">
+                    <option value="Optimization">Optimization</option>
+                    <option value="Gameplay">Gameplay</option>
+                    <option value="Security">Security</option>
+                </select>
+                <button class="action-btn" onclick="createNewSection()">Add Section</button>
+            </div>
+        </aside>
+
+        <main>
+            <h1>Server Configurations</h1>
+            <div class="grid" id="main-grid">
+                <div class="category-card">
+                    <span class="badge">Optimization</span>
+                    <h3>Paper Spigot</h3>
+                    <p>Standard optimized settings for 1.20.x servers.</p>
+                    <button class="action-btn" style="background: #444; color: white;">Edit Config</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 rootconfigs - High Performance Minecraft Solutions
+    </footer>
+
+    <script>
+        function createNewSection() {
+            const name = document.getElementById('cat-name').value;
+            const desc = document.getElementById('cat-desc').value;
+            const type = document.getElementById('cat-type').value;
+
+            if (!name || !desc) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            const grid = document.getElementById('main-grid');
+            
+            // Create the new UI element
+            const card = document.createElement('div');
+            card.className = 'category-card';
+            card.innerHTML = `
+                <span class="badge">${type}</span>
+                <h3>${name}</h3>
+                <p>${desc}</p>
+                <button class="action-btn" style="background: #444; color: white;">Edit Config</button>
+            `;
+
+            // Add to the website
+            grid.appendChild(card);
+
+            // Clear inputs
+            document.getElementById('cat-name').value = '';
+            document.getElementById('cat-desc').value = '';
+            
+            console.log(`New section "${name}" added to rootconfigs.`);
+        }
+    </script>
+</body>
+</html>
